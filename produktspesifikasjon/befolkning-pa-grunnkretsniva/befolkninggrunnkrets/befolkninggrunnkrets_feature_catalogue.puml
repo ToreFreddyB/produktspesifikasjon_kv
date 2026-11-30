@@ -1,0 +1,96 @@
+@startuml
+' For wide diagrams, render with: plantuml -DPLANTUML_LIMIT_SIZE=16384 ...
+' The 'scale max' directive below caps the rendered output to prevent the
+' default PlantUML 4096px size limit from cropping the diagram.
+scale max 4000*4000
+
+title Befolkning på grunnkretsnivå - BefolkningGrunnkrets - Objekttyper
+
+skinparam backgroundColor #F5F5F5
+skinparam shadowing false
+skinparam RoundCorner 6
+skinparam ArrowColor #6C8198
+skinparam wrapWidth 200
+skinparam class {
+  BackgroundColor #FBF2E8
+  BorderColor #9C8578
+  FontColor #2D201A
+  HeaderBackgroundColor #EFE1D6
+  HeaderFontColor #2D201A
+  AttributeIconSize 0
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #6C8198
+  FontColor #2D201A
+}
+skinparam stereotypeCBackgroundColor #EAD9CE
+skinparam stereotypeCBorderColor #9C8578
+skinparam stereotypeCFontColor #2D201A
+
+package "Objekttyper" {
+
+  abstract class "BefolkningPåGrunnkretsGenEgenskaper" as BefolkningP_GrunnkretsGenEgenskaper <<featureType>> {
+    + identifikasjon [1] : Identifikasjon
+    + datauttaksdato [1] : Date
+    + oppdateringsdato [0..1] : Date
+    + opphav [1] : CharacterString
+  }
+
+  class "BefolkningPåGrunnkrets" as BefolkningP_Grunnkrets <<featureType>> {
+    + totalBefolkning [0..1] : Integer
+    + antallMenn [0..1] : Integer
+    + antallKvinner [0..1] : Integer
+    + folketilvekst [0..1] : Integer
+    + folketilvekstMenn [0..1] : Integer
+    + folketilvekstKvinner [0..1] : Integer
+    + befolkning0Til04År [0..1] : Integer
+    + befolkning05Til09År [0..1] : Integer
+    + befolkning10Til14År [0..1] : Integer
+    + befolkning15Til19År [0..1] : Integer
+    + befolkning20Til24År [0..1] : Integer
+    + befolkning25Til29År [0..1] : Integer
+    + befolkning30Til34År [0..1] : Integer
+    + befolkning35Til39År [0..1] : Integer
+    + befolkning40Til44År [0..1] : Integer
+    + befolkning45Til49År [0..1] : Integer
+    + befolkning50Til54År [0..1] : Integer
+    + befolkning55Til59År [0..1] : Integer
+    + befolkning60Til64År [0..1] : Integer
+    + befolkning65Til69År [0..1] : Integer
+    + befolkning70Til74År [0..1] : Integer
+    + befolkning75Til79År [0..1] : Integer
+    + befolkning80Til84År [0..1] : Integer
+    + befolkning85Til89År [0..1] : Integer
+    + befolkning90ÅrOgOver [0..1] : Integer
+  }
+
+  class "BefolkningPåGrunnkretsGrense" as BefolkningP_GrunnkretsGrense <<featureType>> {
+    + grense [1] : Kurve
+  }
+
+  abstract class Grunnkrets <<featureType>> {
+    + område [1] : Flate
+    + statistikkÅr [1] : Integer
+    + grunnkretsId [1] : GrunnkretsId
+    + kommunenummer [1] : Kommunenummer
+    + kommunenavn [1] : CharacterString
+  }
+
+  class Identifikasjon <<dataType>> {
+    + lokalId [1] : CharacterString
+    + navnerom [1] : CharacterString
+    + versjonId [1] : CharacterString
+  }
+
+  class GrunnkretsId <<dataType>> {
+    + grunnkretsnummer [1] : CharacterString
+    + grunnkretsnavn [0..1] : CharacterString
+  }
+}
+
+  Grunnkrets <|-- BefolkningP_Grunnkrets
+  BefolkningP_Grunnkrets --> BefolkningP_GrunnkretsGrense : befolkningPåGrunnkretsGrense [0..*]
+  BefolkningP_GrunnkretsGenEgenskaper <|-- Grunnkrets
+
+@enduml

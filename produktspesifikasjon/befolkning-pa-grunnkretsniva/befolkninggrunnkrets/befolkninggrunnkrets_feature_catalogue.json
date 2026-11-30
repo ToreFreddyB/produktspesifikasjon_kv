@@ -1,0 +1,421 @@
+[
+  {
+    "name": "BefolkningPåGrunnkretsGenEgenskaper",
+    "description": "abstrakt objekt som bærer en rekke egenskaper som er fagområde-uavhengige og kan benyttes for alle objekttyper\n\nMerknad:\nSpesielt i produktspesifikasjonsarbeid vil en velge egenskaper og av grensningslinjer fra denne klassen.",
+    "attributes": [
+      {
+        "name": "identifikasjon",
+        "type": "Identifikasjon",
+        "description": "unik identifikasjon av et objekt",
+        "cardinality": "1",
+        "attributes": [
+          {
+            "name": "lokalId",
+            "type": "CharacterString",
+            "description": "lokal identifikator, tildelt av dataleverendør/dataforvalter. Den lokale identifikatoren er unik innenfor navnerommet, ingen andre objekter har samme identifikator.\n\nNOTE: Det er data leverendørens ansvar å sørge for at denne lokale identifikatoren er unik innenfor navnerommet.",
+            "cardinality": "1",
+            "taggedValues": {
+              "SOSI_navn": "LOKALID"
+            }
+          },
+          {
+            "name": "navnerom",
+            "type": "CharacterString",
+            "description": "navnerom som unikt identifiserer datakilden til objektet, starter med to bokstavs kode jfr ISO 3166. Benytter understreking  (\"_\") dersom data produsenten ikke er assosiert med bare et land.\n\nNOTE 1 : Verdien for nanverom vil eies av den dataprodusent som har ansvar for de unike identifikatorene og vil registreres i \"INSPIRE external  Object Identifier Namespaces Register\"\n\nEksempel: NO for Norge.",
+            "cardinality": "1",
+            "taggedValues": {
+              "SOSI_navn": "NAVNEROM"
+            }
+          },
+          {
+            "name": "versjonId",
+            "type": "CharacterString",
+            "description": "identifikasjon av en spesiell versjon av et geografisk objekt (instans), maksimum lengde på 25 karakterers. Dersom spesifikasjonen av et geografisk objekt med en identifikasjon inkludererer livsløpssyklusinformasjon, benyttes denne versjonId for å skille mellom ulike versjoner av samme objekt. versjonId er en unik  identifikasjon av versjonen.\n\nNOTE Maksimum lengde er valgt for å tillate tidsregistrering i henhold til  ISO 8601, slik som  \"2007-02-12T12:12:12+05:30\" som versjonId.",
+            "cardinality": "1",
+            "taggedValues": {
+              "SOSI_navn": "VERSJONID"
+            }
+          }
+        ]
+      },
+      {
+        "name": "datauttaksdato",
+        "type": "DateTime",
+        "description": "dato for uttak fra en database\n\nMerknad:\nSkiller seg fra Kopidato ved at en ikke skiller på om det er uttak fra en originaldatabase eller en kopidatabase.",
+        "cardinality": "1",
+        "taggedValues": {
+          "SOSI_navn": "DATAUTTAKSDATO"
+        }
+      },
+      {
+        "name": "oppdateringsdato",
+        "type": "DateTime",
+        "description": "dato for siste endring på objektetdataene\n\nMerknad:\nOppdateringsdato kan være forskjellig fra Datafangsdato ved at data som er registrert kan bufres en kortere eller lengre periode før disse legges inn i datasystemet (databasen).\n\n-Definition-\nDate and time at which this version of the spatial object was inserted or changed in the spatial data set.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "OPPDATERINGSDATO"
+        }
+      },
+      {
+        "name": "opphav",
+        "type": "CharacterString",
+        "description": "referanse til opphavsmaterialet, kildematerialet, organisasjons/publiseringskilde\n\nMerknad:\nKan også beskrive navn på person og årsak til oppdatering",
+        "cardinality": "1",
+        "taggedValues": {
+          "SOSI_navn": "OPPHAV"
+        }
+      }
+    ],
+    "abstract": true,
+    "relationships": {
+      "inheritance": [],
+      "associations": []
+    },
+    "package": "BefolkningPåGrunnkretser-20200202"
+  },
+  {
+    "name": "BefolkningPåGrunnkrets",
+    "description": "Objekttypen viser befolkningsstatistikk fordelt på grunnkretser",
+    "attributes": [
+      {
+        "name": "totalBefolkning",
+        "type": "Integer",
+        "description": "Antall personer totalt innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BOSATTE"
+        }
+      },
+      {
+        "name": "antallMenn",
+        "type": "Integer",
+        "description": "Antall menn innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "ANTALL_MENN"
+        }
+      },
+      {
+        "name": "antallKvinner",
+        "type": "Integer",
+        "description": "Antall kvinner innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "ANTALL_KVINNER"
+        }
+      },
+      {
+        "name": "folketilvekst",
+        "type": "Integer",
+        "description": "Befolkningsendring i forhold til befolkning pr. 1. januar for fem år siden.\nFor kretser med uoppgitt folketilvekst --> kretsen var ubebodd for fem år siden.\nFor kretser med -100% folketilvekst --> kretsen var bebodd for fem år siden, men er ubebodd i det aktuelle året.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "FOLKETILVEKST"
+        }
+      },
+      {
+        "name": "folketilvekstMenn",
+        "type": "Integer",
+        "description": "Befolkningsendring for menn i forhold til befolkning pr. 1. januar for fem år siden.\nFor kretser med uoppgitt folketilvekst --> kretsen var ubebodd for fem år siden.\nFor kretser med -100% folketilvekst --> kretsen var bebodd for fem år siden, men er ubebodd i det aktuelle året.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "FOLKETILVEKST_MENN"
+        }
+      },
+      {
+        "name": "folketilvekstKvinner",
+        "type": "Integer",
+        "description": "Befolkningsendring for kvinner i forhold til befolkning pr. 1. januar for fem år siden.\nFor kretser med uoppgitt folketilvekst --> kretsen var ubebodd for fem år siden.\nFor kretser med -100% folketilvekst --> kretsen var bebodd for fem år siden, men er ubebodd i det aktuelle året.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "FOLKETILVEKST_KVINNER"
+        }
+      },
+      {
+        "name": "befolkning0Til04År",
+        "type": "Integer",
+        "description": "Antall personer i alderen null til og med 4 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_0_4_ÅR"
+        }
+      },
+      {
+        "name": "befolkning05Til09År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 5 til og med 9 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_5_9_ÅR"
+        }
+      },
+      {
+        "name": "befolkning10Til14År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 10 til og med 14 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_10_14_ÅR"
+        }
+      },
+      {
+        "name": "befolkning15Til19År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 15 til og med 19 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_15_19_ÅR"
+        }
+      },
+      {
+        "name": "befolkning20Til24År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 20 til og med 24 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_20_24_ÅR"
+        }
+      },
+      {
+        "name": "befolkning25Til29År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 25 til og med 29 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_25_29_ÅR"
+        }
+      },
+      {
+        "name": "befolkning30Til34År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 30 til og med 34 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_30_34_ÅR"
+        }
+      },
+      {
+        "name": "befolkning35Til39År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 35 til og med 39 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_35_39_ÅR"
+        }
+      },
+      {
+        "name": "befolkning40Til44År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 40 til og med 44 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_40_44_ÅR"
+        }
+      },
+      {
+        "name": "befolkning45Til49År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 45 til og med 49 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_45_49_ÅR"
+        }
+      },
+      {
+        "name": "befolkning50Til54År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 50 til og med 54 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_50_54_ÅR"
+        }
+      },
+      {
+        "name": "befolkning55Til59År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 55 til og med 59 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_55_59_ÅR"
+        }
+      },
+      {
+        "name": "befolkning60Til64År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 60 til og med 64 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_60_64_ÅR"
+        }
+      },
+      {
+        "name": "befolkning65Til69År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 65 til og med 69 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_65_69_ÅR"
+        }
+      },
+      {
+        "name": "befolkning70Til74År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 70 til og med 74 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_70_74_ÅR"
+        }
+      },
+      {
+        "name": "befolkning75Til79År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 75 til og med 79 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_75_79_ÅR"
+        }
+      },
+      {
+        "name": "befolkning80Til84År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 80 til og med 84 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_80_84_ÅR"
+        }
+      },
+      {
+        "name": "befolkning85Til89År",
+        "type": "Integer",
+        "description": "Antall personer i alderen 85 til og med 89 år innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_85_89_ÅR"
+        }
+      },
+      {
+        "name": "befolkning90ÅrOgOver",
+        "type": "Integer",
+        "description": "Antall personer i alderen 90 år og over innen et område.",
+        "cardinality": "0..1",
+        "taggedValues": {
+          "SOSI_navn": "BEF_90_ÅR_OG_OVER"
+        }
+      }
+    ],
+    "abstract": false,
+    "relationships": {
+      "inheritance": [
+        "Grunnkrets"
+      ],
+      "associations": [
+        {
+          "target": "BefolkningPåGrunnkretsGrense",
+          "role": "befolkningPåGrunnkretsGrense",
+          "cardinality": "0..*"
+        }
+      ]
+    },
+    "package": "BefolkningPåGrunnkretser-20200202"
+  },
+  {
+    "name": "BefolkningPåGrunnkretsGrense",
+    "description": "avgrensing av et kulturminne\n\n\n-- Definition --\ndelimitation of a cultural heritage site",
+    "attributes": [
+      {
+        "name": "grense",
+        "type": "Kurve",
+        "description": "forløp som følger overgang mellom ulike fenomener\n\n-- Definition --\ncourse follwing the transition between different real world phenomena",
+        "cardinality": "1"
+      }
+    ],
+    "abstract": false,
+    "relationships": {
+      "inheritance": [],
+      "associations": []
+    },
+    "package": "BefolkningPåGrunnkretser-20200202"
+  },
+  {
+    "name": "Grunnkrets",
+    "description": "Grunnkrets er den minste geografiske enhet det blir beregnet statistikk på\nLandet er delt inn i ca. 14 000 grunnkretser som igjen er gruppert sammen til ca. 1 550 delområder.Formålet med å dele kommunen inn i grunnkretser er å lage små, stabile og geografisk enheter som kan gi et fleksibelt grunnlag for arbeide med og presentere regionalstatistikk. Hensikten med dette er igjen å gi et mer effektivt statistisk grunnlag for kommunal og regional analyse, forvaltning og planlegging.\n\nMerknad:\nEn kommune er delt inn i flere grunnkretser.",
+    "attributes": [
+      {
+        "name": "område",
+        "type": "Flate",
+        "description": "objektets utstrekning",
+        "cardinality": "1"
+      },
+      {
+        "name": "statistikkÅr",
+        "type": "Integer",
+        "description": "angivelse av årstallsversjon for statistikken",
+        "cardinality": "1",
+        "taggedValues": {
+          "SOSI_navn": "STATISTIKKÅR"
+        }
+      },
+      {
+        "name": "grunnkretsId",
+        "type": "GrunnkretsId",
+        "description": "angivelse av grunnkretsnummer og navn",
+        "cardinality": "1",
+        "attributes": [
+          {
+            "name": "grunnkretsnummer",
+            "type": "CharacterString",
+            "description": "består av 8 siffer, hvor de fire første er kommunenummer, de to neste er delområdenummer og de to siste angir grunnkrets\n\nMerknad:\nDet skal benyttes ledende nuller.\n\nGrunnkretskatalogen utgis og ajourføres av SSB, og er den offisielle listen over grunnkretser.",
+            "cardinality": "1",
+            "taggedValues": {
+              "SOSI_navn": "GRUNNKRETSNUMMER"
+            }
+          },
+          {
+            "name": "grunnkretsnavn",
+            "type": "CharacterString",
+            "description": "offisielt navn fra grunnkretskatalogen til SSB",
+            "cardinality": "0..1",
+            "taggedValues": {
+              "SOSI_navn": "GRUNNKRETSNAVN"
+            }
+          }
+        ]
+      },
+      {
+        "name": "kommunenummer",
+        "type": "Kommunenummer",
+        "description": "nummeret til kommunen grunnkretsen ligger i",
+        "cardinality": "1",
+        "valueDomain": {
+          "kind": "codelist",
+          "definition": "nummerering av kommuner i henhold til Statistisk sentralbyrå sin offisielle liste samt et utvalg av utgåtte numre\n\nMerknad: Det presiseres at kommune alltid skal ha 4 sifre, dvs. eventuelt med ledende null. Kommune benyttes for kopling mot en rekke andre registre som også benytter 4 sifre.",
+          "asDictionary": "true",
+          "codeList": "https://register.geonorge.no/sosi-kodelister/inndelinger/inndelingsbase/kommunenummer"
+        },
+        "taggedValues": {
+          "SOSI_navn": "KOMMUNENUMMER"
+        }
+      },
+      {
+        "name": "kommunenavn",
+        "type": "CharacterString",
+        "description": "navn på kommunen hvor grunnkretsen befinner seg",
+        "cardinality": "1",
+        "taggedValues": {
+          "SOSI_navn": "KOMMUNENAVN"
+        }
+      }
+    ],
+    "abstract": true,
+    "relationships": {
+      "inheritance": [
+        "BefolkningPåGrunnkretsGenEgenskaper"
+      ],
+      "associations": []
+    },
+    "package": "BefolkningPåGrunnkretser-20200202",
+    "taggedValues": {
+      "SOSI_navn": "GRUNNKRETS"
+    }
+  }
+]
