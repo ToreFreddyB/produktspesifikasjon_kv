@@ -1,0 +1,12 @@
+metadataId: 7eb907de-fdaa-4442-a8eb-e4bd06da9ca8
+output_directory: produktspesifikasjon
+product_slug: befolkning_pa_grunnkretsniva
+updated: '2026-11-30'
+outputs: geopackage
+scopes:
+- name: BefolkningGrunnkrets
+  url: https://sosi.geonorge.no/svn/SOSI/SOSI%20Del%203/Statens%20kartverk/BefolkningP%C3%A5Grunnkretser_20190601.xml
+  generator: xmi
+  description: Datamodell (SOSI UML (XMI))
+  package: EAPK_3FBEF380_8F6F_4ff0_BD18_068B15F892DC
+  package_name: Befolkning på grunnkretsnivå
